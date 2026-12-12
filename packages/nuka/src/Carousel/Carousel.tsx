@@ -3,6 +3,7 @@ import {
   TouchEvent,
   forwardRef,
   useEffect,
+  useId,
   useImperativeHandle,
   useRef,
   useState,
@@ -62,6 +63,7 @@ export const Carousel = forwardRef<SlideHandle, CarouselProps>(
       initialPage,
     } = options;
 
+    const headingId = useId();
     const carouselRef = useRef<HTMLDivElement | null>(null);
     const containerRef = useRef<HTMLDivElement | null>(null);
     const previousPageRef = useRef<number>(-1);
@@ -174,13 +176,13 @@ export const Carousel = forwardRef<SlideHandle, CarouselProps>(
       <CarouselProvider value={providerValues}>
         <div
           className={containerClassName}
-          aria-labelledby="nuka-carousel-heading"
+          aria-labelledby={title ? headingId : undefined}
           tabIndex={keyboard ? 0 : undefined}
           ref={carouselRef}
           id={id}
         >
           {title && (
-            <h3 id="nuka-carousel-heading" className="nuka-hidden">
+            <h3 id={headingId} className="nuka-hidden">
               {title}
             </h3>
           )}
